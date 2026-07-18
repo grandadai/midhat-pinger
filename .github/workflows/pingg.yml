@@ -1,0 +1,50 @@
+name: Visit Website Every 5 Days
+
+on:
+  schedule:
+    - cron: "0 0 */5 * *"
+  workflow_dispatch:
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm init -y
+
+      - run: npm install playwright
+
+      - run: npx playwright install chromium
+
+      - name: Open Website
+        run: |
+          node -e "
+          const { chromium } = require('playwright');
+
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage();
+
+            page.on('response', r => {
+              if (r.url().includes('supabase')) {
+                console.log('Supabase:', r.status(), r.url());
+              }
+            });
+
+            await page.goto('https://www.womenshoesdalia.com/', {
+              waitUntil: 'networkidle'
+            });
+
+            await page.waitForTimeout(5000);
+
+            await browser.close();
+
+            console.log('Finished');
+          })();
+          "
