@@ -12,6 +12,4 @@ jobs:
     steps:
       - name: Visit homepage
         run: |
-          curl -L \
-            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0 Safari/537.36" \
-            https://www.womenshoesdalia.com/
+          wget -S --timeout=20 --tries=1 -O /dev/null https://www.womenshoesdalia.com/
